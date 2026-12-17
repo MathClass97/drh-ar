@@ -3,34 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CV AR – Jemsy Erik Lakotany, S.Si</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<title>CV Hologram – Jemsy Erik Lakotany, S.Si</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <style>
-:root{--bg:#fff1b8;--dot:#f2c94c;--ink:#1b1230;--card:#fff;--sh:#1b1230;--pink:#ff5c93;--violet:#8b5cf6;--yellow:#ffd23f;--cyan:#35d6d0}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1235;--dot:#2c2057;--ink:#f6f0ff;--card:#2a1d4d;--sh:#ff5c93}}
+:root{--cy:#5ff3ff;--ink:#021a24}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:500 15px/1.5 Figtree,system-ui,sans-serif;background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:22px 22px;overflow:hidden}
-model-viewer{position:fixed;inset:0;width:100%;height:100%;--poster-color:transparent}
-.top{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);pointer-events:none}
-.tag{display:inline-block;background:var(--pink);color:#1b1230;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);border-radius:14px;padding:6px 14px;font:800 18px 'Bricolage Grotesque',Georgia,serif;transform:rotate(-1.5deg)}
-.hint{display:block;margin-top:12px;background:var(--card);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);border-radius:14px;padding:8px 12px;max-width:340px;font-weight:600}
-.arbtn{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);min-height:56px;font:800 18px Figtree,system-ui,sans-serif;background:var(--violet);color:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--sh);border-radius:16px;cursor:pointer}
-.arbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
-.arbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-#noar{display:none;position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);background:var(--yellow);color:#1b1230;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);border-radius:14px;padding:10px 14px;font-weight:700}
+html,body{height:100%;margin:0;background:#06121c;color:#e8fcff;font:500 15px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+#cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(circle at 50% 40%,#0c3b4d,#06121c 70%)}
+model-viewer{position:fixed;inset:0;width:100%;height:100%;z-index:1;background:transparent;--poster-color:transparent;animation:flick 5s infinite}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.82}50%{opacity:1}78%{opacity:.9}80%{opacity:1}}
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(95,243,255,.07) 0 1px,transparent 1px 4px)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:18%;top:-18%;background:linear-gradient(180deg,transparent,rgba(95,243,255,.18),transparent);animation:sweep 4.5s linear infinite}
+@keyframes sweep{to{top:100%}}
+.ring{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);width:min(86vw,420px);height:70px;transform:translateX(-50%);z-index:0;border-radius:50%;border:2px solid var(--cy);box-shadow:0 0 28px var(--cy),inset 0 0 28px rgba(95,243,255,.45);opacity:.5;pointer-events:none}
+.top{position:fixed;z-index:3;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);pointer-events:none}
+.tag{display:inline-block;font:800 17px 'Bricolage Grotesque',Georgia,serif;letter-spacing:.04em;color:var(--cy);background:rgba(2,26,36,.62);border:1.5px solid var(--cy);box-shadow:0 0 14px rgba(95,243,255,.6);border-radius:10px;padding:6px 12px}
+.hint{display:block;margin-top:10px;max-width:330px;font-weight:600;color:#e8fcff;background:rgba(2,26,36,.55);border-left:3px solid var(--cy);border-radius:6px;padding:7px 11px}
+.bar{position:fixed;z-index:3;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:10px}
+button{flex:1;min-height:52px;font:700 16px Figtree,system-ui,sans-serif;color:var(--cy);background:rgba(2,26,36,.7);border:1.5px solid var(--cy);box-shadow:0 0 14px rgba(95,243,255,.5);border-radius:12px;cursor:pointer}
+button:active{background:rgba(95,243,255,.25)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#camBtn{display:none}
+@media (prefers-reduced-motion:reduce){model-viewer,.scan::after{animation:none}}
 </style>
 </head>
 <body>
-<model-viewer id="mv" src="figur.glb" alt="Figur 3D Jemsy Erik Lakotany dengan panel status CV" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" autoplay camera-controls camera-orbit="25deg 78deg auto" shadow-intensity="1" touch-action="pan-y">
-<button slot="ar-button" class="arbtn">📱 Munculkan di ruanganmu (AR)</button>
+<video id="cam" autoplay playsinline muted></video>
+<div class="ring"></div>
+<model-viewer id="mv" src="figur.glb" alt="Hologram Jemsy Erik Lakotany dengan panel status CV" autoplay auto-rotate rotation-per-second="18deg" auto-rotate-delay="2500" camera-controls interaction-prompt="none" camera-orbit="0deg 80deg auto" exposure="1.3" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" touch-action="pan-y">
+<button slot="ar-button" id="arBtn">📍 Tempel di ruangan</button>
 </model-viewer>
-<div class="top"><span class="tag">CV AR · Jemsy Erik Lakotany</span><span class="hint">Setelah muncul, berjalanlah mengelilingi figur untuk membaca panel di depan, kanan, belakang, dan kiri.</span></div>
-<div id="noar">HP ini belum mendukung AR. Gunakan Android (Chrome) atau iPhone (Safari). Model 3D tetap bisa diputar dengan jari.</div>
+<div class="scan"></div>
+<div class="top"><span class="tag">HOLOGRAM CV · JEMSY ERIK LAKOTANY</span><span class="hint" id="hint">Geser untuk memutar hologram. Panel depan, kanan, belakang, dan kiri tampil bergantian.</span></div>
+<div class="bar"><button id="camBtn">🎥 Aktifkan kamera</button></div>
 <script>
-var mv=document.getElementById('mv');
-mv.addEventListener('load',function(){setTimeout(function(){if(!mv.canActivateAR){document.getElementById('noar').style.display='block'}},400)});
+var cam=document.getElementById('cam'),camBtn=document.getElementById('camBtn'),mv=document.getElementById('mv');
+function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){camBtn.style.display='none';document.getElementById('hint').textContent='Kamera tidak tersedia di browser ini. Hologram tetap bisa diputar dengan jari.';return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(s){cam.srcObject=s;cam.play();camBtn.style.display='none'}).catch(function(){camBtn.style.display='block'});
+}
+camBtn.onclick=startCam;startCam();
+mv.addEventListener('load',function(){
+  mv.model.materials.forEach(function(m){
+    var panel=false;try{panel=!!(m.emissiveTexture&&m.emissiveTexture.texture)}catch(e){}
+    m.setAlphaMode('BLEND');
+    if(panel){m.pbrMetallicRoughness.setBaseColorFactor([0.1,0.1,0.1,0.9]);m.setEmissiveFactor([0.75,1,1])}
+    else{m.pbrMetallicRoughness.setBaseColorFactor([0.45,0.95,1,0.62]);m.setEmissiveFactor([0,0.42,0.55])}
+  });
+});
 </script>
 </body>
 </html>
