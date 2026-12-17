@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV AR – Jemsy Erik Lakotany, S.Si</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--bg:#fff1b8;--dot:#f2c94c;--ink:#1b1230;--card:#fff;--sh:#1b1230;--pink:#ff5c93;--violet:#8b5cf6;--yellow:#ffd23f;--cyan:#35d6d0}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1235;--dot:#2c2057;--ink:#f6f0ff;--card:#2a1d4d;--sh:#ff5c93}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 Figtree,system-ui,sans-serif;background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:22px 22px;overflow:hidden}
+model-viewer{position:fixed;inset:0;width:100%;height:100%;--poster-color:transparent}
+.top{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);pointer-events:none}
+.tag{display:inline-block;background:var(--pink);color:#1b1230;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);border-radius:14px;padding:6px 14px;font:800 18px 'Bricolage Grotesque',Georgia,serif;transform:rotate(-1.5deg)}
+.hint{display:block;margin-top:12px;background:var(--card);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);border-radius:14px;padding:8px 12px;max-width:340px;font-weight:600}
+.arbtn{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);min-height:56px;font:800 18px Figtree,system-ui,sans-serif;background:var(--violet);color:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--sh);border-radius:16px;cursor:pointer}
+.arbtn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--sh)}
+.arbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#noar{display:none;position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);background:var(--yellow);color:#1b1230;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--sh);border-radius:14px;padding:10px 14px;font-weight:700}
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="figur.glb" alt="Figur 3D Jemsy Erik Lakotany dengan panel status CV" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" autoplay camera-controls camera-orbit="25deg 78deg auto" shadow-intensity="1" touch-action="pan-y">
+<button slot="ar-button" class="arbtn">📱 Munculkan di ruanganmu (AR)</button>
+</model-viewer>
+<div class="top"><span class="tag">CV AR · Jemsy Erik Lakotany</span><span class="hint">Setelah muncul, berjalanlah mengelilingi figur untuk membaca panel di depan, kanan, belakang, dan kiri.</span></div>
+<div id="noar">HP ini belum mendukung AR. Gunakan Android (Chrome) atau iPhone (Safari). Model 3D tetap bisa diputar dengan jari.</div>
+<script>
+var mv=document.getElementById('mv');
+mv.addEventListener('load',function(){setTimeout(function(){if(!mv.canActivateAR){document.getElementById('noar').style.display='block'}},400)});
+</script>
+</body>
+</html>
